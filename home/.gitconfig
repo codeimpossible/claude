@@ -1,0 +1,26 @@
+[user]
+    name = Jared Barboza
+	email = jared.m.barboza@gmail.com
+	signingkey = /home/claude/.ssh/claude-github-signing.ssh
+
+[core]
+	# Use only this key, and only connect to hosts already in known_hosts
+	sshCommand = ssh -i /home/claude/.ssh/claude-github.ssh -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes
+    autocrlf = false
+[gpg]
+	format = ssh
+
+[commit]
+	gpgsign = true
+
+[tag]
+	gpgsign = true
+
+# Use SSH even when a repo's remote is an https:// GitHub URL
+[url "git@github.com:"]
+	insteadOf = https://github.com/
+
+# The mounted project can appear to belong to another user
+[safe]
+	directory = /workspace
+	directory = /workspace/*

@@ -1,0 +1,62 @@
+services:
+  claude:
+    build:
+      context: .
+      args:
+        CLAUDE_UID: ${CLAUDE_UID:-1000}
+    init: true
+    stdin_open: true
+    tty: true
+
+    # Used by the entrypoint to load the firewall and switch user. Claude gets none of them.
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN, SETUID, SETGID, SETPCAP]
+    security_opt: ["no-new-privileges:true"]
+
+    # Public resolvers, because the firewall blocks internal ones.
+    dns: [1.1.1.1, 8.8.8.8]
+
+    environment:
+      # Public IP ranges that host internal services, e.g. "203.0.113.0/24,198.51.100.0/24"
+      EXTRA_BLOCKED_CIDRS: ""
+      # Only if your network blocks public DNS: your resolver's IP (also set it under dns:)
+      INTERNAL_DNS: ""
+
+    volumes:
+      # Your project is mounted at run time: docker compose run --rm -v /path/to/project:/workspace claude
+      - claude-config:/home/claude/.claude
+      - gh-config:/home/claude/.config/gh
+      - type: bind
+        source: ./home/.claude/CLAUDE.md
+        target: /home/claude/.claude/CLAUDE.md
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./home/.gitconfig
+        target: /home/claude/.gitconfig
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./home/.claude/settings.json
+        target: /home/claude/.claude/settings.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./home/.config/git/ignore
+        target: /home/claude/.config/git/ignore
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${SSH_KEY_DIR:-~/.ssh}/claude-github.ssh
+        target: /home/claude/.ssh/claude-github.ssh
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${SSH_KEY_DIR:-~/.ssh}/claude-github-signing.ssh
+        target: /home/claude/.ssh/claude-github-signing.ssh
+        read_only: true
+        bind: {create_host_path: false}
+
+volumes:
+  claude-config:
+  gh-config:
