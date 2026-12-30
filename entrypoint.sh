@@ -59,5 +59,12 @@ then
 fi
 
 export HOME=/home/claude USER=claude LOGNAME=claude
+
+gh extension list | grep "github/gh-stack" -q
+if [ $? -eq 1 ]; then
+    echo "Installing gh-stack extension and skill..."
+    gh extension install github/gh-stack && gh skill install github/gh-stack
+fi
+
 exec setpriv --reuid=claude --regid=claude --init-groups \
     --inh-caps=-all --bounding-set=-all --no-new-privs -- "$@"

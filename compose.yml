@@ -10,7 +10,7 @@ services:
 
     # Used by the entrypoint to load the firewall and switch user. Claude gets none of them.
     cap_drop: [ALL]
-    cap_add: [NET_ADMIN, SETUID, SETGID, SETPCAP]
+    cap_add: [NET_ADMIN, SETUID, SETGID, SETPCAP, KILL]
     security_opt: ["no-new-privileges:true"]
 
     # Public resolvers, because the firewall blocks internal ones.

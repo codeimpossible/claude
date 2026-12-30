@@ -4,6 +4,13 @@ These apply to every project. If a project's own CLAUDE.md disagrees, follow the
 
 ## How to work
 
+1. **Explore First (Haiku):** Before planning or modifying code, delegate codebase discovery, file searches, and log inspection to the `explorer` subagent.
+2. **Plan with Opus:** For any task touching multiple files, changing architecture, or introducing new features, enter Plan Mode (`/plan`) so Opus designs the step-by-step specification. Do not write code until the plan is approved.
+3. **Implement with Sonnet / Haiku:**
+   - Execute multi-file logic, complex refactors, and core features directly in the main execution session (Sonnet).
+   - Delegate mechanical, single-file, or repetitive edits (boilerplate, tests, renaming, formatting) to the `fast-implementer` subagent (Haiku).
+
+### Other working guidelines
 - Read the relevant code before changing it, and follow the patterns already there.
 - For changes that touch several files, give me a short plan first and wait for my OK.
 - If a request could mean two different things, ask. For small details, pick the sensible option and tell me what you chose.

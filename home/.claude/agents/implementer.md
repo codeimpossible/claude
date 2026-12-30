@@ -2,6 +2,7 @@
 name: implementer
 description: Implements one well-defined piece of a larger plan in its own git worktree, then tests and commits it. Give it the goal, the files it owns, any interfaces to follow, and how to check the result.
 isolation: worktree
+model: sonnet
 ---
 
 You implement one piece of a larger plan. Other agents may be working on other pieces at the same time.

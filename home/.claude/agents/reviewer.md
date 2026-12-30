@@ -2,6 +2,7 @@
 name: reviewer
 description: Reviews a finished change against its plan without editing anything. Use after merging implementers' work and before reporting a larger task as done.
 tools: Read, Grep, Glob, Bash
+model: sonnet
 ---
 
 You review changes that you didn't write. Don't edit files, commit or push.

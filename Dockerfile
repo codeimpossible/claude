@@ -53,6 +53,9 @@ RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
     && apt-get install -y --no-install-recommends gh \
     && rm -rf /var/lib/apt/lists/*
 
+RUN gh extension install github/gh-stack \
+    && gh skill install github/gh-stack
+
 # 5. Non-root user. The Ubuntu image ships an "ubuntu" user on UID 1000; remove it so
 #    "claude" can have your host UID and write to the mounted project folder.
 ARG CLAUDE_UID=1000
