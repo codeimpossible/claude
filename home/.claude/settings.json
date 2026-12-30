@@ -4,6 +4,21 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "~/.claude/statusline.sh"
+    "command": "python3 ~/.claude/statusline.py",
+    "refreshInterval": 1
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "python3 ~/.claude/statusline.py busy" }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "python3 ~/.claude/statusline.py idle" }] }
+    ],
+    "StopFailure": [
+      { "hooks": [{ "type": "command", "command": "python3 ~/.claude/statusline.py idle" }] }
+    ],
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "python3 ~/.claude/statusline.py idle" }] }
+    ]
   }
 }
